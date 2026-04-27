@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fintech Flow Pro | Dashboard Ultra-Moderno</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #0f172a; 
+            --glass: rgba(30, 41, 59, 0.7); 
+            --primary: #3b82f6; 
+            --secondary: #10b981; 
+            --danger: #ef4444;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { 
+            background-color: var(--bg); 
+            color: var(--text-main); 
+            line-height: 1.6; 
+            padding-bottom: 50px;
+            background-image: radial-gradient(at 10% 10%, rgba(59, 130, 246, 0.1) 0px, transparent 50%);
+        }
+
+        /* --- POP-UP MODERNO --- */
+        .modal-overlay { 
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(12px); 
+            display: flex; align-items: center; justify-content: center; 
+            z-index: 2000; opacity: 0; visibility: hidden; transition: all 0.5s ease; 
+        }
+        .modal-overlay.show { opacity: 1; visibility: visible; }
+        .modal-content { 
+            background: var(--glass); padding: 40px; border-radius: 28px; width: 90%; 
+            max-width: 400px; text-align: center; border: 1px solid rgba(255,255,255,0.1); 
+        }
+        .btn-offer { 
+            display: block; background: linear-gradient(135deg, var(--secondary), #059669); 
+            color: white; padding: 15px; border-radius: 12px; text-decoration: none; 
+            font-weight: 700; margin-bottom: 15px; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        /* --- DASHBOARD --- */
+        .container { max-width: 1100px; margin: 40px auto; padding: 0 20px; }
+        
+        .banner-link { text-decoration: none; display: block; margin-bottom: 30px; transition: transform 0.3s ease; }
+        .banner-link:hover { transform: scale(1.01); }
+        .promo-banner { 
+            background: linear-gradient(135deg, var(--primary), var(--secondary)); 
+            padding: 40px; border-radius: 24px; text-align: center; color: white;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.2);
+        }
+
+        .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .card { 
+            background: var(--glass); border: 1px solid rgba(255,255,255,0.05); 
+            padding: 30px; border-radius: 20px; backdrop-filter: blur(5px);
+        }
+        
+        .card h3 { font-size: 0.9rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 10px; }
+        .card p { font-size: 2rem; font-weight: 800; }
+
+        input { 
+            width: 100%; padding: 15px; border-radius: 12px; 
+            background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.1); 
+            color: white; margin-bottom: 15px; font-size: 1rem;
+        }
+        input:focus { outline: none; border-color: var(--primary); }
+
+        .actions { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; }
+        .add-btn { 
+            background: var(--primary); color: white; border: none; padding: 16px; 
+            border-radius: 12px; font-weight: 700; cursor: pointer; transition: 0.3s;
+        }
+        .add-btn:hover { background: #2563eb; }
+
+        .reset-btn { 
+            background: rgba(239, 68, 68, 0.1); color: var(--danger); border: 1px solid var(--danger); 
+            padding: 16px; border-radius: 12px; font-weight: 700; cursor: pointer; transition: 0.3s;
+        }
+        .reset-btn:hover { background: var(--danger); color: white; }
+
+        .history { margin-top: 30px; }
+        .history-item { 
+            display: flex; justify-content: space-between; padding: 15px; 
+            border-bottom: 1px solid rgba(255,255,255,0.05); 
+        }
+    </style>
+</head>
+<body>
+
+    <div id="modal" class="modal-overlay">
+        <div class="modal-content">
+            <i class="fa-solid fa-rocket" style="font-size: 3rem; color: var(--primary); margin-bottom: 20px;"></i>
+            <h3>Fintech Flow Pro</h3>
+            <p style="margin: 20px 0; color: var(--text-muted);">Organize sua vida financeira com ferramentas de elite.</p>
+            <a href="https://meli.la/1932kHY" target="_blank" class="btn-offer">Ativar Agora</a>
+            <button id="close-modal" style="background:none; border:none; color:var(--text-muted); cursor:not-allowed; font-weight: 600;">Aguarde 5s...</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <a href="https://meli.la/1932kHY" target="_blank" class="banner-link">
+            <div class="promo-banner">
+                <h2 style="font-size: 2rem; font-weight: 800;">🚀Clique aqui</h2>
+            
+            </div>
+        </a>
+
+        <div class="summary">
+            <div class="card" style="border-left: 5px solid var(--secondary);">
+                <h3>Entradas</h3>
+                <p id="inc-display" style="color: var(--secondary);">R$ 0,00</p>
+            </div>
+            <div class="card" style="border-left: 5px solid var(--danger);">
+                <h3>Saídas</h3>
+                <p id="exp-display" style="color: var(--danger);">R$ 0,00</p>
+            </div>
+            <div class="card" style="border-left: 5px solid var(--primary);">
+                <h3>Saldo Total</h3>
+                <p id="bal-display">R$ 0,00</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h4 style="margin-bottom: 20px;">Nova Movimentação</h4>
+            <form id="form">
+                <input type="text" id="text" placeholder="Ex: Salário, Aluguel, Almoço..." required>
+                <input type="number" id="amount" placeholder="Valor (ex: 1500 ou -200)" step="0.01" required>
+                <div class="actions">
+                    <button type="submit" class="add-btn">Adicionar Registro</button>
+                    <button type="button" class="reset-btn" id="reset-data" title="Zerar todas as contas">Zerar Dados</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="history" id="history-list"></div>
+    </div>
+
+    <script>
+        // --- Lógica do Modal ---
+        const modal = document.getElementById('modal');
+        const closeBtn = document.getElementById('close-modal');
+        let timeLeft = 5;
+
+        window.onload = () => setTimeout(() => modal.classList.add('show'), 600);
+
+        const timer = setInterval(() => {
+            timeLeft--;
+            closeBtn.innerText = `Aguarde ${timeLeft}s...`;
+            if (timeLeft <= 0) {
+                clearInterval(timer);
+                closeBtn.innerText = "Fechar pop-up";
+                closeBtn.style.cursor = "pointer";
+                closeBtn.style.color = "white";
+                closeBtn.onclick = () => modal.classList.remove('show');
+            }
+        }, 1000);
+
+        // --- Lógica das Finanças ---
+        const form = document.getElementById('form');
+        const historyList = document.getElementById('history-list');
+        const incDisplay = document.getElementById('inc-display');
+        const expDisplay = document.getElementById('exp-display');
+        const balDisplay = document.getElementById('bal-display');
+        const resetBtn = document.getElementById('reset-data');
+
+        let transactions = JSON.parse(localStorage.getItem('fintech_flow_data')) || [];
+
+        function updateUI() {
+            // Cálculos
+            const income = transactions.filter(t => t.amount > 0).reduce((acc, t) => acc + t.amount, 0);
+            const expense = transactions.filter(t => t.amount < 0).reduce((acc, t) => acc + t.amount, 0);
+            const total = income + expense;
+
+            // Display
+            incDisplay.innerText = income.toLocaleString('pt-br', { style: 'currency', currency: 'BRL' });
+            expDisplay.innerText = Math.abs(expense).toLocaleString('pt-br', { style: 'currency', currency: 'BRL' });
+            balDisplay.innerText = total.toLocaleString('pt-br', { style: 'currency', currency: 'BRL' });
+
+            // Renderizar histórico (últimas 5)
+            historyList.innerHTML = transactions.slice(-5).reverse().map(t => `
+                <div class="history-item">
+                    <span>${t.text}</span>
+                    <span style="color: ${t.amount > 0 ? 'var(--secondary)' : 'var(--danger)'}">
+                        ${t.amount > 0 ? '+' : ''}${t.amount.toFixed(2)}
+                    </span>
+                </div>
+            `).join('');
+        }
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const text = document.getElementById('text').value;
+            const amount = parseFloat(document.getElementById('amount').value);
+
+            transactions.push({ text, amount, id: Date.now() });
+            localStorage.setItem('fintech_flow_data', JSON.stringify(transactions));
+            
+            updateUI();
+            form.reset();
+        });
+
+        // Botão de Zerar
+        resetBtn.addEventListener('click', () => {
+            if (confirm("Tem certeza que deseja apagar todo o seu histórico financeiro?")) {
+                transactions = [];
+                localStorage.removeItem('fintech_flow_data');
+                updateUI();
+            }
+        });
+
+        updateUI();
+    </script>
+</body>
+</html>
